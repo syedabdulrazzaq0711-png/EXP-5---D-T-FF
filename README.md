@@ -15,10 +15,55 @@ Q(next) = T ⊕ Q   (Q(next) = Q if T = 0, Q(next) = Q' if T = 1)
 <img width="625" height="50" alt="image" src="https://github.com/user-attachments/assets/65034a51-5642-46ac-940a-f7ee975cea9c" />
 
 ## Design / RTL Program
+module t_flipflop (
+ input T,
+ input clk,
+ input reset,
+ output reg Q
+);
+always @(posedge clk or posedge reset)
+begin
+ if (reset)
+ Q <= 1'b0;
+ else if (T == 1'b1)
+ Q <= ~Q;
+ else
+ Q <= Q;
 
+ end
+
+ Endmodule
 ## Testbench Program
 
-
+module tb_t_flipflop;
+reg T;
+reg clk;
+reg reset;
+wire Q;
+t_flipflop uut (
+ .T(T),
+ .clk(clk),
+ .reset(reset),
+ .Q(Q)
+);
+initial
+begin
+ clk = 0;
+ forever #5 clk = ~clk;
+end
+initial
+begin
+ reset = 1;
+ T = 0;
+ #10 reset = 0;
+ #10 T = 1;
+ #20 T = 0;
+ #10 T = 1;
+ #20 T = 0;
+ #10 T = 1;
+ #20 $finish;
+end
+Endmodule
 
 ## Truth Table
 
@@ -79,6 +124,7 @@ The design was compiled and simulated using Synopsys VCS, and the functionality 
 
 **## Output**
 
+<img width="781" height="566" alt="image" src="https://github.com/user-attachments/assets/7288e202-5eda-4676-8238-66892b258933" />
 
 ## Viva-Voce Questions
 
